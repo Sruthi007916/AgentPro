@@ -65,7 +65,7 @@ No additional installation or build process is required.
 
 Project screenshots are available in the repository:
 
-**[View AgentPro Screenshots](https://github.com/Sruthi007916/AgentPro/tree/main/screenshots)**
+**[View AgentPro Screenshot](https://github.com/Sruthi007916/AgentPro/tree/main/screenshot)**
 
 ## 📂 Project Structure
 

@@ -1,42 +1,103 @@
 # AgentPro – Agent Management System
 
-A responsive, frontend-only insurance agent management dashboard built for the Data Alcott Systems Web Development Internship task **WD-INS-004**.
+A responsive web-based Agent Management System designed to simplify agent registration, commission tracking, performance monitoring, training management, and incentive administration.
 
-## Features
-- Dashboard with agent statistics, commission overview and leaderboard
-- Agent registration, listing, search, filtering, editing and deletion
-- Agent performance tracking with target achievement calculation
-- Commission calculation from premium and rate, payment status tracking
-- Training records and incentive/reward management
-- Reports with CSV export and browser print / Save as PDF
-- Demo login, responsive sidebar and dark mode
-- LocalStorage persistence for application data
+## 🌐 Live Demo
 
-## Technologies
-HTML5, CSS3, JavaScript (Vanilla JS), LocalStorage.
+**[Open AgentPro Live Demo](https://sruthi007916.github.io/AgentPro/)**
 
-## Run locally
-Download or clone this repository and open `index.html` in a modern browser. No build tools or database are required.
+## 📌 Project Overview
 
-## Demo login
-- Email: `admin@agentpro.demo`
-- Password: `demo123`
+AgentPro is a frontend-based management application that helps administrators manage agents and monitor their performance through a centralized dashboard.
 
-## Project structure
-- `index.html` – application structure
-- `style.css` – responsive styling and dark theme
-- `script.js` – sample data, rendering, forms, calculations and persistence
-- `screenshots/` – add required project screenshots here
+The application provides an easy-to-use interface with agent records, commission details, training records, incentives, and reports.
 
-## Important limitations
-This is an educational frontend demonstration. Login is simulated and is not production-grade authentication. Data is stored in the current browser's LocalStorage. Commission and performance figures are sample data for demonstration and do not represent actual insurance transactions.
+## ✨ Key Features
 
-## Internship task
-- Organization: Data Alcott Systems
-- Task: Agent Management System
-- Task ID: WD-INS-004
-- Student Code: DAS-INS-004
-- Task submission: https://www.freeinternships.in/blog/
+- **Dashboard:** View total agents, active agents, commission summaries, and performance statistics.
+- **Agent Management:** Add, edit, delete, search, and filter agent records.
+- **Commission Management:** Track agent commissions and payment status.
+- **Performance Management:** Monitor target achievement and agent performance.
+- **Training Management:** Add and manage agent training records.
+- **Incentive Management:** Record incentives, amounts, dates, and approval status.
+- **Reports:** View reports and export data to CSV or print/save as PDF.
+- **Dark Mode:** Switch between light and dark themes.
+- **Responsive Design:** Supports desktop and mobile screens.
+- **Data Persistence:** Uses browser LocalStorage to retain application data.
 
-## Deployment
-Publish the repository using GitHub Pages (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
+## 🛠️ Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- LocalStorage
+- Git and GitHub
+- GitHub Pages
+
+## 🚀 How to Run the Project
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Sruthi007916/AgentPro.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd AgentPro
+   ```
+
+3. Open `index.html` in your web browser.
+
+No additional installation or build process is required.
+
+## 🔐 Demo Login Credentials
+
+| Field | Demo Credentials |
+|---|---|
+| Email | admin@agentpro.demo |
+| Password | demo123 |
+
+*These are demonstration credentials for this project.*
+
+## 📸 Screenshots
+
+Project screenshots are available in the repository:
+
+**[View AgentPro Screenshots](https://github.com/Sruthi007916/AgentPro/tree/main/screenshots)**
+
+## 📂 Project Structure
+
+```text
+AgentPro/
+│
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+├── .gitignore
+│
+└── screenshots/
+    └── Project screenshots
+```
+
+## 💾 Data Storage
+
+AgentPro uses browser LocalStorage to save application records. Data is stored locally in the browser and is not connected to a remote database.
+
+## 👩‍💻 Developer
+
+**Sruthi B.**
+
+GitHub: [Sruthi007916](https://github.com/Sruthi007916)
+
+## 📄 Project Information
+
+Project: Agent Management System  
+Project Type: Web Development Internship Project  
+Deployment: GitHub Pages
+
+---
+
+*Developed as a web development project to demonstrate frontend development, JavaScript functionality, and responsive UI design.*

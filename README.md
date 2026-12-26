@@ -61,11 +61,11 @@ No additional installation or build process is required.
 
 *These are demonstration credentials for this project.*
 
-## 📸 Screenshots
+## 📸 ScreenShots
 
 Project screenshots are available in the repository:
 
-**[View AgentPro Screenshot](https://github.com/Sruthi007916/AgentPro/tree/main/screenshot)**
+**[View AgentPro ScreenShot](https://github.com/Sruthi007916/AgentPro/tree/main/ScreenShot)**
 
 ## 📂 Project Structure
 

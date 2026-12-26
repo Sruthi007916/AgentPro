@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgentPro insurance agent management dashboard">
+  <title>AgentPro | Agent Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">A</div>
+      <p class="eyebrow">INSURANCE OPERATIONS</p>
+      <h1>Welcome to AgentPro</h1>
+      <p class="muted">Sign in to manage your agent network.</p>
+      <label>Email address<input id="loginEmail" type="email" value="admin@agentpro.demo" required></label>
+      <label>Password<input id="loginPassword" type="password" value="demo123" required></label>
+      <p id="loginError" class="error" aria-live="polite"></p>
+      <button class="btn primary full" type="submit">Sign in</button>
+      <p class="hint">Demo: admin@agentpro.demo / demo123</p>
+    </form>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark small">A</span><span>Agent<span class="brand-accent">Pro</span><small>INSURANCE MANAGEMENT</small></span></a>
+      <nav class="nav-list" aria-label="Main navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#agents" data-page="agents"><span>♙</span> Agents</a>
+        <a class="nav-link" href="#commissions" data-page="commissions"><span>₹</span> Commissions</a>
+        <a class="nav-link" href="#performance" data-page="performance"><span>↗</span> Performance</a>
+        <a class="nav-link" href="#training" data-page="training"><span>▤</span> Training</a>
+        <a class="nav-link" href="#incentives" data-page="incentives"><span>✧</span> Incentives</a>
+        <a class="nav-link" href="#reports" data-page="reports"><span>▥</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need a hand?</strong><span>Manage your team with confidence.</span></div>
+        <button id="logoutBtn" class="nav-link logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn mobile-only" aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow" id="breadcrumb">WORKSPACE / OVERVIEW</p><h2 id="pageHeading">Dashboard</h2></div>
+        <div class="top-actions"><button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">◐</button><div class="user-chip"><span class="avatar">SA</span><span><strong>System Admin</strong><small>Administrator</small></span></div></div>
+      </header>
+
+      <section id="dashboardPage" class="page active">
+        <div class="welcome-row"><div><h1>Good day, Admin <span>✦</span></h1><p class="muted">Here’s what’s happening across your agent network.</p></div><button class="btn primary" data-open-agent>＋ Register agent</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">♙</span><p>Total agents</p><strong id="statAgents">0</strong><small id="statActive">0 active agents</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><p>Active agents</p><strong id="statActiveCount">0</strong><small>Currently onboarded</small></article>
+          <article class="stat-card"><span class="stat-icon blue">₹</span><p>Commission paid</p><strong id="statPaid">₹0</strong><small>Recorded paid commissions</small></article>
+          <article class="stat-card"><span class="stat-icon purple">↗</span><p>Target achievement</p><strong id="statAchievement">0%</strong><small>Average across agents</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Agent performance</h3><p class="muted">Top performers by target achievement</p></div><a href="#performance" class="text-link">View all →</a></div><div id="dashboardLeaderboard" class="leaderboard"></div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Commission overview</h3><p class="muted">Current payment status</p></div></div><div id="commissionOverview" class="overview-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h3>Recently added agents</h3><p class="muted">Latest agent registrations</p></div><a href="#agents" class="text-link">Manage agents →</a></div><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Agent code</th><th>Location</th><th>Status</th><th>Level</th></tr></thead><tbody id="recentAgents"></tbody></table></div></article>
+      </section>
+
+      <section id="agentsPage" class="page">
+        <div class="page-toolbar"><div><h1>Agent directory</h1><p class="muted">Onboard, search and manage your insurance agents.</p></div><button class="btn primary" data-open-agent>＋ Register agent</button></div>
+        <div class="filter-bar"><input id="agentSearch" placeholder="Search name, code or email…"><select id="agentStatus"><option value="">All statuses</option><option>Active</option><option>In Training</option><option>Inactive</option><option>On Leave</option></select><select id="agentLocation"><option value="">All locations</option></select></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Code</th><th>Joined</th><th>Location</th><th>Status</th><th>Performance</th><th>Actions</th></tr></thead><tbody id="agentsTable"></tbody></table></div></article>
+      </section>
+
+      <section id="commissionsPage" class="page">
+        <div class="page-toolbar"><div><h1>Commission management</h1><p class="muted">Track commission earnings and payment progress.</p></div><button class="btn primary" id="addCommissionBtn">＋ Add commission</button></div>
+        <div class="stats-grid compact"><article class="stat-card"><p>Total commission</p><strong id="commissionTotal">₹0</strong></article><article class="stat-card"><p>Paid</p><strong id="commissionPaid">₹0</strong></article><article class="stat-card"><p>Pending</p><strong id="commissionPending">₹0</strong></article></div>
+        <div class="filter-bar"><input id="commissionSearch" placeholder="Search agent or policy…"><select id="commissionStatus"><option value="">All payment statuses</option><option>Paid</option><option>Pending</option></select></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Policy ID</th><th>Type</th><th>Commission</th><th>Payment date</th><th>Status</th><th>Action</th></tr></thead><tbody id="commissionsTable"></tbody></table></div></article>
+      </section>
+
+      <section id="performancePage" class="page">
+        <div class="page-toolbar"><div><h1>Performance tracking</h1><p class="muted">Monitor policy sales, revenue and target achievement.</p></div></div>
+        <article class="panel"><div class="panel-head"><div><h3>Agent leaderboard</h3><p class="muted">Ranked by achievement percentage</p></div></div><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Agent</th><th>Policies sold</th><th>Revenue</th><th>Target</th><th>Achievement</th><th>Level</th></tr></thead><tbody id="performanceTable"></tbody></table></div></article>
+      </section>
+
+      <section id="trainingPage" class="page">
+        <div class="page-toolbar"><div><h1>Training management</h1><p class="muted">Track learning programs and agent certifications.</p></div><button class="btn primary" id="addTrainingBtn">＋ Add training</button></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Program</th><th>Completion date</th><th>Score</th><th>Status</th><th>Action</th></tr></thead><tbody id="trainingTable"></tbody></table></div></article>
+      </section>
+
+      <section id="incentivesPage" class="page">
+        <div class="page-toolbar"><div><h1>Incentives & rewards</h1><p class="muted">Recognize performance and manage reward programs.</p></div><button class="btn primary" id="addIncentiveBtn">＋ Add incentive</button></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Incentive</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="incentivesTable"></tbody></table></div></article>
+      </section>
+
+      <section id="reportsPage" class="page">
+        <div class="page-toolbar"><div><h1>Reports & analytics</h1><p class="muted">Generate a summary of agent and commission activity.</p></div><div class="button-row"><button class="btn secondary" id="exportCsvBtn">↓ Export CSV</button><button class="btn primary" id="exportPdfBtn">Print / Save PDF</button></div></div>
+        <div class="stats-grid"><article class="stat-card"><p>Registered agents</p><strong id="reportAgents">0</strong></article><article class="stat-card"><p>Policies sold</p><strong id="reportPolicies">0</strong></article><article class="stat-card"><p>Total revenue</p><strong id="reportRevenue">₹0</strong></article><article class="stat-card"><p>Pending commission</p><strong id="reportPending">₹0</strong></article></div>
+        <article class="panel"><div class="panel-head"><div><h3>Agent performance report</h3><p class="muted">Achievement summary for all agents</p></div></div><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Status</th><th>Policies</th><th>Revenue</th><th>Target</th><th>Achievement</th></tr></thead><tbody id="reportTable"></tbody></table></div></article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="agentDialog" class="modal"><form id="agentForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">AGENT ONBOARDING</p><h2 id="agentDialogTitle">Register agent</h2></div><button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button></div><input type="hidden" id="agentId"><div class="form-grid">
+    <label>Full name<input id="agentName" required maxlength="70"></label><label>Email<input id="agentEmail" type="email" required></label><label>Phone<input id="agentPhone" type="tel" required pattern="[0-9+() -]{8,18}"></label><label>Location<input id="agentCity" required placeholder="e.g. Chennai"></label><label>Join date<input id="agentJoin" type="date" required></label><label>Supervisor<input id="agentSupervisor" required></label><label>Status<select id="agentState"><option>Active</option><option>In Training</option><option>Inactive</option><option>On Leave</option></select></label><label>Performance level<select id="agentLevel"><option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option><option>Rising Star</option></select></label><label>Monthly target (₹)<input id="agentTarget" type="number" min="1" value="100000" required></label><label>Policies sold<input id="agentPolicies" type="number" min="0" value="0" required></label><label>Revenue (₹)<input id="agentRevenue" type="number" min="0" value="0" required></label>
+  </div><p id="agentFormError" class="error"></p><div class="modal-actions"><button type="button" class="btn secondary" data-close-dialog>Cancel</button><button class="btn primary" type="submit">Save agent</button></div></form></dialog>
+
+  <dialog id="commissionDialog" class="modal"><form id="commissionForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">PAYMENT TRACKING</p><h2>Add commission</h2></div><button type="button" class="icon-btn" data-close-dialog>×</button></div><div class="form-grid"><label>Agent<select id="commissionAgent" required></select></label><label>Policy ID<input id="policyId" required></label><label>Premium amount (₹)<input id="premiumAmount" type="number" min="1" required></label><label>Commission rate (%)<input id="commissionRate" type="number" min="0" max="100" step="0.1" value="10" required></label><label>Commission type<select id="commissionType"><option>First Year</option><option>Renewal</option><option>Bonus</option><option>Team</option><option>Performance Bonus</option></select></label><label>Payment date<input id="commissionDate" type="date" required></label><label>Payment status<select id="commissionPayStatus"><option>Pending</option><option>Paid</option></select></label></div><p class="hint">Commission = Premium amount × Commission rate ÷ 100.</p><div class="modal-actions"><button type="button" class="btn secondary" data-close-dialog>Cancel</button><button class="btn primary" type="submit">Save commission</button></div></form></dialog>
+
+  <dialog id="trainingDialog" class="modal"><form id="trainingForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">AGENT DEVELOPMENT</p><h2>Add training record</h2></div><button type="button" class="icon-btn" data-close-dialog>×</button></div><div class="form-grid"><label>Agent<select id="trainingAgent" required></select></label><label>Training program<input id="trainingName" required></label><label>Completion date<input id="trainingDate" type="date" required></label><label>Score (%)<input id="trainingScore" type="number" min="0" max="100" value="80" required></label><label>Status<select id="trainingStatus"><option>Completed</option><option>In Progress</option><option>Not Started</option></select></label></div><div class="modal-actions"><button type="button" class="btn secondary" data-close-dialog>Cancel</button><button class="btn primary" type="submit">Save training</button></div></form></dialog>
+
+  <dialog id="incentiveDialog" class="modal"><form id="incentiveForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">RECOGNITION PROGRAM</p><h2>Add incentive</h2></div><button type="button" class="icon-btn" data-close-dialog>×</button></div><div class="form-grid"><label>Agent<select id="incentiveAgent" required></select></label><label>Incentive name<input id="incentiveName" required></label><label>Amount (₹)<input id="incentiveAmount" type="number" min="0" required></label><label>Date<input id="incentiveDate" type="date" required></label><label>Status<select id="incentiveStatus"><option>Approved</option><option>Pending</option><option>Paid</option></select></label></div><div class="modal-actions"><button type="button" class="btn secondary" data-close-dialog>Cancel</button><button class="btn primary" type="submit">Save incentive</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
